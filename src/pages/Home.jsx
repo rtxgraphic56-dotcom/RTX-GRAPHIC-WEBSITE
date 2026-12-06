@@ -1,66 +1,112 @@
 
+import { motion } from 'framer-motion'
+
 function Home() {
+  const container = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  }
+
+  const item = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' }
+    }
+  }
+
   return (
     <>
       <section className="hero-section">
-        <div className="hero-content">
+        <motion.div
+          className="hero-content"
+          variants={container}
+          initial="hidden"
+          animate="visible"
+        >
 
-          <p className="hero-tag">
+          <motion.p className="hero-tag" variants={item}>
             WELCOME TO RTX GRAPHIC
-          </p>
+          </motion.p>
 
-          <h1>
+          <motion.h1 variants={item}>
             WE CREATE
             <br />
             <span>DIGITAL</span> EXPERIENCES
             <br />
             THAT INSPIRE.
-          </h1>
+          </motion.h1>
 
-          <p className="hero-description">
+          <motion.p className="hero-description" variants={item}>
             We build powerful brands, stunning graphics,
             motion videos and creative digital experiences
             that make your business stand out.
-          </p>
+          </motion.p>
 
-          <div className="hero-buttons">
-            <a href="/portfolio" className="btn-primary">
+          <motion.div className="hero-buttons" variants={item}>
+            <motion.a
+              href="/portfolio"
+              className="btn-primary"
+              whileHover={{ scale: 1.07, y: -4 }}
+              whileTap={{ scale: 0.96 }}
+            >
               EXPLORE PORTFOLIO
-            </a>
+            </motion.a>
 
-            <a href="/contact" className="btn-secondary">
+            <motion.a
+              href="/contact"
+              className="btn-secondary"
+              whileHover={{ scale: 1.07, y: -4 }}
+              whileTap={{ scale: 0.96 }}
+            >
               LET'S TALK
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
-          <div className="hero-highlights">
-            <div>
-              <h3>6+</h3>
-              <p>Years Experience</p>
-            </div>
+          <motion.div className="hero-highlights" variants={item}>
+            {[
+              ['6+', 'Years Experience'],
+              ['7+', 'Creative Services'],
+              ['100%', 'Creative Focus']
+            ].map(([number, label]) => (
+              <div key={label}>
+                <h3>{number}</h3>
+                <p>{label}</p>
+              </div>
+            ))}
+          </motion.div>
 
-            <div>
-              <h3>7+</h3>
-              <p>Creative Services</p>
-            </div>
+        </motion.div>
 
-            <div>
-              <h3>100%</h3>
-              <p>Creative Focus</p>
-            </div>
-          </div>
-
-        </div>
-
-        <div className="hero-visual">
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, scale: 0.7, x: 60 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+        >
           <div className="hero-glow"></div>
-          <div className="hero-circle">
+
+          <motion.div
+            className="hero-circle"
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            }}
+          >
             <img src="/images/rtx-logo.png" alt="RTX GRAPHIC Logo" />
-          </div>
+          </motion.div>
+
           <div className="hero-floating-text">
             DESIGN • CREATE • INSPIRE
           </div>
-        </div>
+        </motion.div>
 
       </section>
     </>
