@@ -1,4 +1,3 @@
-
 /* GLOBAL */
 
 * {
@@ -39,62 +38,21 @@ body {
 }
 
 .rtx-navbar .rtx-brand {
-  flex: 0 0 160px;
+  flex: 0 0 250px;
 }
 
+/* LOGO SIZE */
+
 .rtx-navbar .rtx-brand img {
-  width: 160px;
-  height: 55px;
+  width: 240px !important;
+  height: 90px !important;
   object-fit: contain;
   display: block;
 }
 
-/* RTX LOGO ROTATING RING */
+ 
 
-.rtx-logo-link {
-  display: inline-block;
-  text-decoration: none;
-}
-
-.rtx-logo-ring {
-  width: 170px;
-  height: 65px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  isolation: isolate;
-}
-
-.rtx-logo-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  border-top-color: #39ff14;
-  border-bottom-color: #39ff14;
-  border-radius: 50%;
-  animation: rtxRingRotate 4s linear infinite;
-  z-index: -1;
-}
-
-.rtx-logo-ring img {
-  position: relative;
-  z-index: 1;
-  filter: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
-
-@keyframes rtxRingRotate {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* NAVIGATION MENU */
 
 .rtx-navbar .rtx-menu {
   display: flex;
@@ -149,11 +107,9 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(57, 255, 20, 0.9) 1.5px,
-    transparent 2px
-  );
+  background-image: radial-gradient(circle,
+      rgba(57, 255, 20, 0.9) 1.5px,
+      transparent 2px);
   background-size: 50px 50px;
   opacity: 0.25;
   animation: particleMove 5s linear infinite;
@@ -375,7 +331,7 @@ body {
   margin-bottom: 15px;
 }
 
-.services-section > p {
+.services-section>p {
   color: #aaaaaa;
   font-size: 17px;
   margin-bottom: 50px;
@@ -426,7 +382,7 @@ body {
   margin-bottom: 15px;
 }
 
-.portfolio-section > p {
+.portfolio-section>p {
   color: #aaaaaa;
   font-size: 17px;
   margin-bottom: 50px;
@@ -554,7 +510,7 @@ body {
   color: #39ff14;
 }
 
-.about-content > p {
+.about-content>p {
   color: #aaaaaa;
   font-size: 17px;
   line-height: 1.8;
@@ -626,7 +582,7 @@ body {
   margin-bottom: 20px;
 }
 
-.contact-section > p {
+.contact-section>p {
   color: #aaaaaa;
   font-size: 17px;
   margin-bottom: 45px;
@@ -741,7 +697,7 @@ body {
   font-weight: 800;
 }
 
-.footer-section > p {
+.footer-section>p {
   color: #aaaaaa;
   margin: 15px 0 25px;
 }
@@ -861,8 +817,6 @@ body {
 
 @media (max-width: 768px) {
 
-  /* NAVBAR */
-
   .rtx-navbar .rtx-container {
     flex-direction: column;
     align-items: center;
@@ -873,11 +827,22 @@ body {
 
   .rtx-navbar .rtx-brand {
     flex: none;
+    width: 205px;
   }
 
   .rtx-navbar .rtx-brand img {
-    width: 110px;
-    height: 50px;
+    width: 200px !important;
+    height: 75px !important;
+  }
+
+  .rtx-logo-ring {
+    width: 205px;
+    height: 80px;
+  }
+
+  .rtx-logo-ring img {
+    width: 200px !important;
+    height: 75px !important;
   }
 
   .rtx-navbar .rtx-menu {
@@ -1028,7 +993,7 @@ body {
     font-size: 24px;
   }
 
-  .about-content > p {
+  .about-content>p {
     font-size: 15px;
   }
 
@@ -1052,5 +1017,387 @@ body {
 
   .thankyou-section h2 {
     font-size: 21px;
+  }
+}
+
+.hero-circle {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.hero-profile {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* REMOVE PHOTO RING */
+
+.hero-visual .hero-photo {
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.hero-visual .hero-photo::before,
+.hero-visual .hero-photo::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-visual .hero-profile {
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* INCREASE PROFILE PHOTO SIZE */
+
+.hero-visual .hero-photo {
+  width: 900px !important;
+  height: 900px !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.hero-visual .hero-profile {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+
+.rtx-navbar .rtx-logo-ring {
+  width: 245px !important;
+  height: 95px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+/* ASYMMETRIC ROTATING RING */
+
+.rtx-navbar .rtx-logo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(57, 255, 20, 0.2);
+  border-top: 3px solid #39ff14;
+  border-right: 3px solid #39ff14;
+  border-bottom: 2px solid rgba(57, 255, 20, 0.35);
+  border-left: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #39ff14, 0 0 18px #39ff1460;
+  animation: rtxRingRotate 2.5s linear infinite !important;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* GLOW BEHIND LOGO */
+
+.rtx-navbar .rtx-logo-ring::after {
+  content: "";
+  position: absolute;
+  width: 80%;
+  height: 65%;
+  left: 10%;
+  top: 17.5%;
+  background: #39ff14;
+  border-radius: 50%;
+  filter: blur(32px);
+  opacity: 0.65;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* STATIONARY LOGO */
+
+.rtx-navbar .rtx-logo-ring img {
+  position: relative;
+  z-index: 2;
+  width: 210px !important;
+  height: 80px !important;
+  object-fit: contain;
+  animation: none !important;
+  filter: drop-shadow(0 0 10px #39ff14) !important;
+}
+
+/* ROTATION ANIMATION */
+
+@keyframes rtxRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RTX GRAPHIC HEADER NEON RING */
+
+.rtx-navbar .rtx-logo-ring {
+  width: 245px !important;
+  height: 105px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+/* NEON OVAL RING */
+
+.rtx-navbar .rtx-logo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border: 2px solid #39ff14;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px #39ff14,
+    0 0 12px #39ff14,
+    0 0 25px #39ff14,
+    inset 0 0 12px #39ff1460;
+  animation: rtxRingGlow 2s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* LOGO */
+
+.rtx-navbar .rtx-logo-ring img {
+  position: relative;
+  z-index: 2;
+  width: 210px !important;
+  height: 80px !important;
+  object-fit: contain;
+  filter: none !important;
+}
+
+/* NEON PULSE */
+
+@keyframes rtxRingGlow {
+  from {
+    box-shadow:
+      0 0 5px #39ff14,
+      0 0 12px #39ff14,
+      inset 0 0 5px #39ff1440;
+  }
+
+  to {
+    box-shadow:
+      0 0 12px #39ff14,
+      0 0 25px #39ff14,
+      0 0 40px #39ff1490,
+      inset 0 0 15px #39ff1460;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .rtx-navbar .rtx-logo-ring {
+    width: 205px !important;
+    height: 90px !important;
+  }
+
+  .rtx-navbar .rtx-logo-ring img {
+    width: 175px !important;
+    height: 70px !important;
+  }
+}
+
+/* FINAL RTX LOGO NEON RING FIX */
+
+.rtx-navbar .rtx-logo-ring {
+  width: 245px !important;
+  height: 105px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  border: 2px solid #39ff14 !important;
+  border-radius: 50% !important;
+  box-shadow:
+    0 0 6px #39ff14,
+    0 0 15px #39ff14,
+    0 0 30px #39ff1480,
+    inset 0 0 12px #39ff1440 !important;
+  animation: rtxLogoPulse 2s ease-in-out infinite alternate !important;
+  overflow: visible !important;
+}
+
+/* OLD PSEUDO RINGS OFF */
+.rtx-navbar .rtx-logo-ring::before,
+.rtx-navbar .rtx-logo-ring::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* LOGO */
+.rtx-navbar .rtx-logo-ring img {
+  width: 210px !important;
+  height: 80px !important;
+  object-fit: contain !important;
+  position: relative !important;
+  z-index: 2 !important;
+  filter: drop-shadow(0 0 8px #39ff14) !important;
+}
+
+/* NEON PULSE */
+@keyframes rtxLogoPulse {
+  from {
+    box-shadow:
+      0 0 5px #39ff14,
+      0 0 12px #39ff14,
+      inset 0 0 5px #39ff1440;
+  }
+  to {
+    box-shadow:
+      0 0 12px #39ff14,
+      0 0 30px #39ff14,
+      0 0 45px #39ff1480,
+      inset 0 0 15px #39ff1460;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .rtx-navbar .rtx-logo-ring {
+    width: 205px !important;
+    height: 90px !important;
+  }
+
+  .rtx-navbar .rtx-logo-ring img {
+    width: 175px !important;
+    height: 70px !important;
+  }
+}
+
+.rtx-navbar .rtx-logo-ring {
+  outline: 4px solid red !important;
+  background: yellow !important;
+  min-width: 245px !important;
+  min-height: 105px !important;
+}
+
+/* PERFECT ROUND GREEN NEON RING */
+
+.rtx-navbar .rtx-rotating-ring {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #39ff14;
+  border-radius: 50%;
+  box-shadow:
+    0 0 6px #39ff14,
+    0 0 12px #39ff14,
+    inset 0 0 6px #39ff14;
+  animation: rtxRoundSpin 3s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+@keyframes rtxRoundSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* LOGO POSITION */
+.rtx-navbar .rtx-logo-ring {
+  position: relative;
+}
+
+.rtx-navbar .rtx-logo-ring img {
+  position: relative;
+  z-index: 2;
+}
+/* REMOVE OLD RED / YELLOW RINGS */
+
+.rtx-navbar .rtx-logo-ring::before,
+.rtx-navbar .rtx-logo-ring::after {
+  content: none !important;
+  display: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+/* REMOVE OLD LOGO CIRCLE */
+
+.rtx-logo-ring::before,
+.rtx-logo-ring::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* KEEP ONLY GREEN NEON RING */
+
+.rtx-logo-ring .rtx-rotating-ring {
+  border: 2px solid #39ff14 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 6px #39ff14, 0 0 12px #39ff14 !important;
+}
+/* REMOVE OLD LOGO BACKGROUND AND BORDER */
+
+.rtx-navbar .rtx-logo-ring {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* REMOVE OLD CIRCLE EFFECTS */
+
+.rtx-navbar .rtx-logo-ring::before,
+.rtx-navbar .rtx-logo-ring::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* KEEP GREEN NEON RING */
+
+.rtx-navbar .rtx-rotating-ring {
+  border: 2px solid #39ff14 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+.rtx-navbar .rtx-rotating-ring {
+  width: 105px !important;
+  height: 105px !important;
+}
+@media (max-width: 768px) {
+  .rtx-navbar .rtx-brand {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .rtx-navbar .rtx-logo-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
   }
 }

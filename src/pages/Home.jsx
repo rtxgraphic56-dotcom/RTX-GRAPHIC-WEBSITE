@@ -23,13 +23,13 @@ function Home() {
   return (
     <>
       <section className="hero-section">
+
         <motion.div
           className="hero-content"
           variants={container}
           initial="hidden"
           animate="visible"
         >
-
           <motion.p className="hero-tag" variants={item}>
             WELCOME TO RTX GRAPHIC
           </motion.p>
@@ -80,7 +80,6 @@ function Home() {
               </div>
             ))}
           </motion.div>
-
         </motion.div>
 
         <motion.div
@@ -89,10 +88,8 @@ function Home() {
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         >
-          <div className="hero-glow"></div>
-
           <motion.div
-            className="hero-circle"
+            className="hero-circle hero-photo"
             animate={{ y: [0, -12, 0] }}
             transition={{
               duration: 4,
@@ -100,7 +97,11 @@ function Home() {
               ease: 'easeInOut'
             }}
           >
-            <img src="/images/rtx-logo.png" alt="RTX GRAPHIC Logo" />
+            <img
+              src="/images/profile.png"
+              alt="RTX GRAPHIC"
+              className="hero-profile"
+            />
           </motion.div>
 
           <div className="hero-floating-text">

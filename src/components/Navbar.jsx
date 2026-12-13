@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom'
 
 function Navbar() {
@@ -6,16 +7,19 @@ function Navbar() {
       <div className="rtx-container">
 
         <div className="rtx-brand">
-          <Link to="/">
-            <img
-              src="/images/rtx-logo.png"
-              alt="RTX GRAPHIC"
-              style={{
-                width: "160px",
-                height: "55px",
-                objectFit: "contain"
-              }}
-            />
+          <Link to="/" className="rtx-logo-link">
+
+            <div className="rtx-logo-ring">
+
+              <div className="rtx-rotating-ring"></div>
+
+              <img
+                src="/images/rtx-logo.png"
+                alt="RTX GRAPHIC"
+              />
+
+            </div>
+
           </Link>
         </div>
 
